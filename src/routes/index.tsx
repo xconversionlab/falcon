@@ -1,0 +1,102 @@
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { ChevronDown, Heart, Search } from "lucide-react";
+import { ListingGrid } from "@/components/listing-card";
+import { CategoryIcon, press } from "@/components/widgets";
+import { ALL_CITY, CATEGORIES, queryListings } from "@/lib/market/catalog";
+import { useMarket } from "@/lib/market/store";
+
+export const Route = createFileRoute("/")({ component: HomePage });
+
+function HomePage() {
+  const city = useMarket((state) => state.city);
+  const listings = useMarket((state) => state.listings);
+  const setLocationOpen = useMarket((state) => state.setLocationOpen);
+  const local = queryListings(listings, { city: city === ALL_CITY ? null : city, sort: "new" });
+  const away =
+    city === ALL_CITY
+      ? []
+      : queryListings(listings, { sort: "new" }).filter((listing) => listing.city !== city);
+
+  return (
+    <div className="min-h-full pb-4">
+      <header className="sticky top-0 z-20 border-b border-line bg-paper/95 px-4 pt-3 pb-3 backdrop-blur-sm">
+        <div className="flex items-center justify-between">
+          <img src="/falcon-wordmark.png" alt="Falcon" className="h-8 w-auto" />
+          <Link
+            to="/saved"
+            aria-label="Saved ads"
+            className={cnPress("grid size-11 place-items-center rounded-full")}
+          >
+            <Heart className="size-5" />
+          </Link>
+        </div>
+        <button
+          type="button"
+          onClick={() => setLocationOpen(true)}
+          className="mt-1 flex h-11 items-center gap-1 text-left text-sm font-extrabold text-navy"
+        >
+          <span className="truncate">{city}</span>
+          <ChevronDown className="size-4" />
+        </button>
+        <Link
+          to="/search"
+          search={{ q: "", cat: "", sort: "new", cond: "", min: "", max: "", scope: "city" }}
+          className="flex h-12 items-center gap-2 rounded-control border border-line bg-surface px-3 text-sm font-bold text-muted"
+        >
+          <Search className="size-4 text-navy" />
+          Search mobiles, cars, sofas
+        </Link>
+      </header>
+
+      <div className="no-scrollbar flex gap-3 overflow-x-auto px-4 py-4">
+        {CATEGORIES.map((category) => (
+          <Link
+            key={category.slug}
+            to="/category/$slug"
+            params={{ slug: category.slug }}
+            className="flex w-16 shrink-0 flex-col items-center gap-1.5"
+          >
+            <span className="grid size-14 place-items-center rounded-card bg-brand-soft text-navy">
+              <CategoryIcon slug={category.slug} className="size-6" />
+            </span>
+            <span className="text-center text-xs font-extrabold">{category.label}</span>
+          </Link>
+        ))}
+      </div>
+
+      <section className="px-4">
+        <SectionTitle
+          title={city === ALL_CITY ? "Fresh recommendations" : `Fresh in ${city}`}
+          count={local.length}
+        />
+        {local.length ? (
+          <ListingGrid items={local} />
+        ) : (
+          <p className="rounded-card border border-line bg-surface px-4 py-6 text-sm font-semibold text-muted">
+            Nothing posted in {city} yet. Try another city, or look further away.
+          </p>
+        )}
+      </section>
+
+      {away.length ? (
+        <section className="mt-6 px-4">
+          <SectionTitle title="Further away" count={away.length} />
+          <ListingGrid items={away} />
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+function SectionTitle({ title, count }: { title: string; count: number }) {
+  return (
+    <div className="mb-3 flex items-baseline justify-between">
+      <h2 className="text-lg font-extrabold">{title}</h2>
+      <span className="text-xs font-extrabold text-muted tabular-nums">{count} ads</span>
+    </div>
+  );
+}
+
+function cnPress(className: string) {
+  return `${press} ${className}`;
+}

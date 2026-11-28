@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Falcon",
+      "hasCanvas": false,
+      "bodyTextLen": 2029,
+      "bodyTextHash": "dca5ef3d45e9b2b111bab1260fe96014b110a89879912d6cad4d11fbed1eb666",
+      "bodyTextPrefix": "Buy and sell nearby. Post what you are done with, find what is c",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Falcon",
+      "hasCanvas": false,
+      "bodyTextLen": 1807,
+      "bodyTextHash": "0ca8f057023b3a04e7924a09f06f87f56fc254e220e76c3390dfaf4dc219a6de",
+      "bodyTextPrefix": "Mumbai Search mobiles, cars, sofas Mobiles Vehicles Electronics ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
